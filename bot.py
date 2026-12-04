@@ -4,9 +4,9 @@ import discord
 from discord.ext import commands
 
 TOKEN = os.getenv("DISCORD_TOKEN")
-APPLICATION_CHANNEL_ID = int(os.environ["APPLICATION_CHANNEL_ID"])
-REVIEW_CHANNEL_ID = int(os.environ["REVIEW_CHANNEL_ID"])
-STAFF_ROLE_ID = int(os.environ["STAFF_ROLE_ID"])
+APPLICATION_CHANNEL_ID = int(os.getenv("APPLICATION_CHANNEL_ID", "0"))
+REVIEW_CHANNEL_ID = int(os.getenv("REVIEW_CHANNEL_ID", "0"))
+STAFF_ROLE_ID = int(os.getenv("STAFF_ROLE_ID", "0"))
 DB_PATH = os.getenv("DB_PATH", "applications.db")
 
 QUESTIONS = [
@@ -226,4 +226,6 @@ async def on_ready():
 
 if not TOKEN:
     raise RuntimeError("Missing DISCORD_TOKEN. Add it in Railway Variables.")
+if not APPLICATION_CHANNEL_ID or not REVIEW_CHANNEL_ID or not STAFF_ROLE_ID:
+    print("Configuration incomplete: set APPLICATION_CHANNEL_ID, REVIEW_CHANNEL_ID, and STAFF_ROLE_ID in Railway Variables.")
 bot.run(TOKEN)
