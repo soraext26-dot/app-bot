@@ -4,9 +4,9 @@ import discord
 from discord.ext import commands
 
 TOKEN = os.getenv("DISCORD_TOKEN")
-APPLICATION_CHANNEL_ID = int(os.getenv("APPLICATION_CHANNEL_ID", "1578420210866589877"))
-REVIEW_CHANNEL_ID = int(os.getenv("REVIEW_CHANNEL_ID", "0"))
-STAFF_ROLE_ID = int(os.getenv("STAFF_ROLE_ID", "1577159337174896794"))
+APPLICATION_CHANNEL_ID = int(os.environ["APPLICATION_CHANNEL_ID"])
+REVIEW_CHANNEL_ID = int(os.environ["REVIEW_CHANNEL_ID"])
+STAFF_ROLE_ID = int(os.environ["STAFF_ROLE_ID"])
 DB_PATH = os.getenv("DB_PATH", "applications.db")
 
 QUESTIONS = [
